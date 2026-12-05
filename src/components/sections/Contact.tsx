@@ -5,7 +5,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { AnimatePresence, motion } from "motion/react";
-import { brand, cta, segments, services } from "@/content/site";
+import { brand, cta, products, segments, services } from "@/content/site";
 import SplitReveal from "@/components/ui/SplitReveal";
 import { Arrow } from "@/components/ui/CTAButton";
 
@@ -19,6 +19,7 @@ const schema = z.object({
     .or(z.literal("")),
   company: z.string().trim().optional(),
   segment: z.string().optional(),
+  products: z.array(z.string()),
   services: z.array(z.string()),
   message: z.string().trim().min(10, "A few more words, please (10+ characters)"),
 });
@@ -38,10 +39,11 @@ export default function Contact() {
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { name: "", email: "", phone: "", company: "", segment: "", services: [], message: "" },
+    defaultValues: { name: "", email: "", phone: "", company: "", segment: "", products: [], services: [], message: "" },
   });
 
   const chosen = useWatch({ control, name: "services" });
+  const chosenProducts = useWatch({ control, name: "products" });
   const segment = useWatch({ control, name: "segment" });
 
   const onSubmit = async (data: FormValues) => {
@@ -55,6 +57,12 @@ export default function Contact() {
     setValue(
       "services",
       chosen.includes(title) ? chosen.filter((s) => s !== title) : [...chosen, title],
+    );
+
+  const toggleProduct = (name: string) =>
+    setValue(
+      "products",
+      chosenProducts.includes(name) ? chosenProducts.filter((p) => p !== name) : [...chosenProducts, name],
     );
 
   return (
@@ -160,6 +168,19 @@ export default function Contact() {
                         onClick={() => setValue("segment", segment === s.name ? "" : s.name)}
                       >
                         {s.name}
+                      </Chip>
+                    ))}
+                  </div>
+                </fieldset>
+
+                <fieldset className="mt-8">
+                  <legend className="mb-3 text-xs font-semibold tracking-[0.25em] text-muted uppercase">
+                    Products
+                  </legend>
+                  <div className="flex flex-wrap gap-2">
+                    {products.items.map((p) => (
+                      <Chip key={p.no} active={chosenProducts.includes(p.name)} onClick={() => toggleProduct(p.name)}>
+                        {p.name}
                       </Chip>
                     ))}
                   </div>

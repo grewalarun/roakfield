@@ -11,6 +11,7 @@ const EASE = [0.76, 0, 0.24, 1] as const;
 // One background clip per nav item (cycles through service + menu clips).
 const linkVideos = [
   menuVideos[0],
+  "/videos/branding.mp4", // Products
   services[0].video.src,
   services[3].video.src,
   services[4].video.src,
@@ -91,7 +92,7 @@ export default function FullscreenMenu({
                       }}
                       onMouseEnter={() => setActive(i)}
                       onFocus={() => setActive(i)}
-                      className={`display flex items-baseline gap-4 py-2 text-[13vw] transition-[color,opacity,padding] duration-500 ease-expo hover:pl-4 hover:text-brand md:gap-8 md:text-[min(6.4vw,10.5vh)] md:hover:pl-10 ${
+                      className={`display flex items-baseline gap-4 py-2 text-[13vw] transition-[color,opacity,padding] duration-500 ease-expo hover:pl-4 hover:text-brand md:gap-8 md:text-[min(6.4vw,9vh)] md:hover:pl-10 ${
                         active !== null && active !== i ? "opacity-30" : ""
                       }`}
                       initial={{ y: "110%" }}

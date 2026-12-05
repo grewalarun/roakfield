@@ -19,6 +19,7 @@ export const brand = {
 
 export const nav = [
   { label: "About", href: "#about" },
+  { label: "Products", href: "#products" },
   { label: "Services", href: "#services" },
   { label: "Founder", href: "#founder" },
   { label: "Who We Serve", href: "#who-we-serve" },
@@ -80,24 +81,61 @@ export const purpose = {
   eyebrow: "Purpose & mission — What drives us",
   statement:
     "Our purpose is to build internal efficiencies and strengthen our clients’ *market relevance* — creating an enduring value proposition and driving *sustainable growth* for businesses and individuals.",
-  programs: [
-    {
-      no: "01",
-      title: "Business Accelerator Program",
-      text: "Transforms potential into performance by sharpening your strategy, strengthening market positioning, building competitive advantage, optimizing capabilities and turning plans into powerful execution — so you grow sustainably and reach your true potential.",
-      video: { src: "/videos/city.mp4", poster: "/videos/city.jpg" },
-    },
-    {
-      no: "02",
-      title: "Personal Branding Program",
-      text: "In a world where AI disrupts, social media shapes perceptions and choices are limitless, expertise alone isn’t enough. We transform your expertise into visibility, credibility and authority — so you become the preferred choice and turn reputation into lasting influence.",
-      video: { src: "/videos/personal.mp4", poster: "/videos/personal.jpg" },
-    },
-  ],
   rediscover: {
     title: "Rediscover your purpose. Redefine your growth.",
     text: "What if the pursuit of revenue is taking you away from why you started? At Roakfield, we realign ambition with purpose, leveraging your experience, strengths and market realities. We turn your vision into actionable strategies, systems & processes and memorable customer experiences — delivering measurable, sustainable growth with defined timelines at an unbeatable price.",
   },
+};
+
+/** Source: "Roakfield – Products – Home Page" (client doc). Typos fixed, meaning unchanged. */
+export const products = {
+  eyebrow: "What we offer — Our products",
+  title: "Our products",
+  // Section intro written for the site (not in the client doc) — confirm with client.
+  intro:
+    "Three integrated programs that take you from vision to execution — strategy, brand and demand, all under one roof.",
+  items: [
+    {
+      no: "01",
+      name: "Business Transformation Program",
+      tagline: "Reclaim your leadership",
+      intro:
+        "We advise and consult on building winning strategies — a strong foundation that plugs profit leaks and mitigates operational barriers, with a clear focus on accelerating a sustainable growth journey from vision to execution.",
+      points: [
+        { lead: "Talent & resource planning", text: "Talent management and resource planning to optimise productivity." },
+        { lead: "Customer-first experience", text: "Building a favourable, customer-first experience across every touchpoint." },
+        { lead: "Workflow design", text: "Workflow designs that drive process compliance and free leadership to focus on scaling." },
+      ],
+      video: { src: "/videos/consulting.mp4", poster: "/videos/consulting.jpg" },
+    },
+    {
+      no: "02",
+      name: "Branding & Equity",
+      tagline: "Build trust in the market",
+      intro:
+        "A good product is just the beginning. We help you create a brand that commands respect, earns trust and stays top-of-mind for your customers in today’s attention economy.",
+      points: [
+        { lead: "Product Branding", text: "Create a distinct identity, perceived value and emotional connection around your products and services." },
+        { lead: "Personal Branding", text: "Build your social currency to establish credibility as a thought leader and amplify your market influence." },
+        { lead: "Company Branding", text: "Build organisational culture and reputation — core values that live in the minds of customers, employees and investors." },
+      ],
+      video: { src: "/videos/branding.mp4", poster: "/videos/branding.jpg" },
+    },
+    {
+      no: "03",
+      name: "CAAS & Demand Generation",
+      fullName: "Content As A Service & Demand Generation",
+      tagline: "Build visibility, relevance and demand",
+      intro:
+        "Your products are great. But without a legitimate content strategy and a compelling story, nobody discovers their value. Marketing turns brand value into market demand only when the content is engaging and solution-focused.",
+      points: [
+        { lead: "CAAS", text: "End-to-end content creation — scripting, live shoots and podcasts to AI-clone videos, with ghost writing, editing and motion graphics." },
+        { lead: "Marketing Program", text: "Structured to go beyond visibility — designed to generate measurable outcomes." },
+        { lead: "GEO", text: "Generative Engine Optimisation: in an AI-driven world, being discovered and recommended by generative AI is becoming a business survival imperative." },
+      ],
+      video: { src: "/videos/studio.mp4", poster: "/videos/studio.jpg" },
+    },
+  ],
 };
 
 export type Service = {

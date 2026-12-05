@@ -156,7 +156,7 @@ export default function Hero() {
             {hero.lines.map((line, i) => (
               <span key={i} className="block overflow-hidden pb-[0.05em]">
                 <span className={`hero-line-inner block ${i === 1 ? "md:pl-[14vw]" : ""} ${i === 2 ? "md:text-right" : ""}`}>
-                  <Emph text={line} className="serif-em text-brand lowercase" />
+                  <Emph text={line} className=" text-brand" />
                 </span>
               </span>
             ))}

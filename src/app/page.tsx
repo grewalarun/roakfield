@@ -1,6 +1,7 @@
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import KeywordMarquee from "@/components/sections/KeywordMarquee";
+import Products from "@/components/sections/Products";
 import Purpose from "@/components/sections/Purpose";
 import Services from "@/components/sections/Services";
 import Founder from "@/components/sections/Founder";
@@ -17,6 +18,7 @@ export default function Home() {
       <Hero />
       <About />
       <KeywordMarquee />
+      <Products />
       <Purpose />
       <Services />
       <Founder />
