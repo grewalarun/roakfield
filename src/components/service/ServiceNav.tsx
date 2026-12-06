@@ -5,6 +5,7 @@ import Link from "next/link";
 import { services, type Service } from "@/content/site";
 import LazyVideo from "@/components/ui/LazyVideo";
 import { Arrow } from "@/components/ui/CTAButton";
+import KeepCase from "@/components/ui/KeepCase";
 
 /** Previous / next service (wrapping) with hover video, plus a list of all services. */
 export default function ServiceNav({ service }: { service: Service }) {
@@ -45,7 +46,7 @@ export default function ServiceNav({ service }: { service: Service }) {
                 {dir === "next" && <Arrow className="rotate-45" />}
               </span>
               <span className="display relative text-[11vw] transition-colors duration-500 group-hover:text-brand md:text-[4vw]">
-                {s.title}
+                <KeepCase text={s.title} />
               </span>
             </Link>
           ))}

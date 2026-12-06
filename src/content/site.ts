@@ -31,15 +31,15 @@ export const hero = {
   eyebrow: "Roakfield Business Consultants — Noida, India",
   lines: ["From *boardroom*", "thinking to", "*hands-on* execution."],
   sub: "Strategy, brand, content, go-to-market and marketing, all under one roof. We turn ambition into market relevance, enduring value and profitable growth.",
-  fullscreenLine: ["Rediscover your purpose.", "Redefine your *growth*."],
   video: { src: "/videos/hero.mp4", poster: "/videos/hero.jpg" },
 };
 
 export const about = {
   eyebrow: "About us — Who we are",
   manifesto:
-    "Roakfield is a boutique consulting practice. We believe branding is not merely a component of marketing — it is the very *foundation*. It shapes perception, builds trust, drives preference and creates a sustainable engine to *scale profitably*.",
-  body: "We advise, strategise, architect and execute powerful transformation journeys for businesses and professionals — bringing true strengths to the forefront, unlocking untapped potential and turning ambition into market relevance, enduring value and profitable growth. All under one roof.",
+    "Every fisherman knows the sea, the changing tides and how to bring home the finest catch. But the journey doesn’t end at the shore. The catch still needs the *right market* and the *value it deserves*.",
+  body: "You bring the expertise. We tell your story and create the demand to grow your business around it.",
+  signoff: "Focus on your craft. Let Roakfield navigate the rest.",
   stats: [
     {
       kind: "count" as const,
@@ -68,7 +68,7 @@ export const about = {
 export const marqueeWords = [
   "Strategy",
   "Brand",
-  "Content as a Service",
+  "CONTENT as a SERVICE",
   "Go-To-Market",
   "Performance",
   "AI Search",
@@ -124,7 +124,7 @@ export const products = {
     {
       no: "03",
       name: "CAAS & Demand Generation",
-      fullName: "Content As A Service & Demand Generation",
+      fullName: "CONTENT as a SERVICE & Demand Generation",
       tagline: "Build visibility, relevance and demand",
       intro:
         "Your products are great. But without a legitimate content strategy and a compelling story, nobody discovers their value. Marketing turns brand value into market demand only when the content is engaging and solution-focused.",
@@ -333,7 +333,7 @@ export const services: Service[] = [
     no: "09",
     slug: "content-as-a-service",
     explainer: explainer("content-as-a-service"),
-    title: "CaaS (Content as a Service)",
+    title: "CaaS (CONTENT as a SERVICE)",
     headline: "Start creating content your audience engages with and remembers.",
     hook: "Content is *king*.",
     story: [

@@ -6,6 +6,7 @@ import { products } from "@/content/site";
 import SplitReveal from "@/components/ui/SplitReveal";
 import LazyVideo from "@/components/ui/LazyVideo";
 import CTAButton from "@/components/ui/CTAButton";
+import KeepCase from "@/components/ui/KeepCase";
 
 const total = String(products.items.length).padStart(2, "0");
 
@@ -152,7 +153,7 @@ export default function Products() {
 
                 <p className="prod-reveal text-xs font-semibold tracking-[0.25em] text-brand uppercase">
                   Product {p.no}
-                  {"fullName" in p && p.fullName ? <span className="text-muted"> — {p.fullName}</span> : null}
+                  {"fullName" in p && p.fullName ? <span className="text-muted"> — <KeepCase text={p.fullName} /></span> : null}
                 </p>
                 <SplitReveal as="h3" className="display mt-4 text-[12vw] md:text-[5vw]">
                   {p.name}

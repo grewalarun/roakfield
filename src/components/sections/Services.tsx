@@ -7,6 +7,7 @@ import { services, servicesIntro } from "@/content/site";
 import SplitReveal from "@/components/ui/SplitReveal";
 import LazyVideo from "@/components/ui/LazyVideo";
 import CTAButton, { Arrow } from "@/components/ui/CTAButton";
+import KeepCase from "@/components/ui/KeepCase";
 
 /**
  * Sticky stacking service cards.
@@ -97,7 +98,7 @@ export default function Services() {
                   </div>
 
                   <div>
-                    <h3 className="svc-reveal display text-[9.5vw] md:text-[min(4.2vw,8vh)]">{s.title}</h3>
+                    <h3 className="svc-reveal display text-[9.5vw] md:text-[min(4.2vw,8vh)]"><KeepCase text={s.title} /></h3>
                     <p className="svc-reveal mt-2 max-w-2xl font-serif text-lg leading-snug text-brand italic max-md:line-clamp-2 md:mt-3 md:text-[min(1.7vw,3.2vh)]">
                       {s.headline}
                     </p>

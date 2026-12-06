@@ -1,12 +1,11 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { onIntroDone } from "@/lib/scroll";
 import { brand, hero } from "@/content/site";
 import Emph from "@/components/ui/Emph";
 import CTAButton from "@/components/ui/CTAButton";
-import LazyVideo from "@/components/ui/LazyVideo";
 
 /**
  * Scroll-to-fullscreen hero.
@@ -15,6 +14,33 @@ import LazyVideo from "@/components/ui/LazyVideo";
  */
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
+
+  const toggleSound = () => {
+    const v = video.current;
+    if (!v) return;
+    v.muted = !v.muted;
+    setMuted(v.muted);
+    if (v.paused) v.play().catch(() => {});
+  };
+
+  // Play only while the hero is on screen: pause once it scrolls away (or the route is hidden),
+  // resume when the user scrolls back. Keeps the chosen sound setting.
+  useEffect(() => {
+    const v = video.current;
+    const stage = root.current?.querySelector(".hero-stage");
+    if (!v || !stage) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) v.play().catch(() => {});
+        else v.pause();
+      },
+      { threshold: 0.15 },
+    );
+    io.observe(stage);
+    return () => io.disconnect();
+  }, []);
 
   useGSAP(
     () => {
@@ -82,8 +108,12 @@ export default function Hero() {
           };
 
           const p = box();
+          const wrap = media.parentElement!;
           const apply = () => {
             media.style.clipPath = `inset(${p.t}px ${p.r}px ${p.b}px ${p.l}px round ${p.rad}px)`;
+            // expose the box's bottom-left corner so the sound button can ride along with it
+            wrap.style.setProperty("--box-l", `${p.l}px`);
+            wrap.style.setProperty("--box-b", `${p.b}px`);
           };
           apply();
 
@@ -115,14 +145,6 @@ export default function Hero() {
           )
             .fromTo(".hero-video-inner", { scale: 1.3 }, { scale: 1, duration: 1 }, 0)
             .to(".hero-copy", { yPercent: -14, autoAlpha: 0, filter: "blur(10px)", duration: 0.55 }, 0.05)
-            .to(".hero-box-label", { autoAlpha: 0, duration: 0.15 }, 0)
-            .fromTo(".hero-shade", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.7)
-            .fromTo(
-              ".hero-full-line",
-              { autoAlpha: 0, yPercent: 60 },
-              { autoAlpha: 1, yPercent: 0, duration: 0.3, stagger: 0.08 },
-              0.78,
-            )
             .to({}, { duration: 0.25 }); // hold at fullscreen
         },
       );
@@ -172,36 +194,55 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* scroll-scaling video */}
-        <div className="hero-media-wrap absolute inset-0 z-20">
+        {/* scroll-scaling video. The wrapper is click-through so it never blocks the hero CTA;
+            only the visible (clipped) video box and the sound button take pointer events. */}
+        <div className="hero-media-wrap pointer-events-none absolute inset-0 z-20">
           <div
-            className="hero-media absolute inset-0 overflow-hidden bg-surface"
+            className="hero-media pointer-events-auto absolute inset-0 overflow-hidden bg-surface"
             style={{
               clipPath:
                 "inset(calc(100vh - 6vh - 30vw * 9 / 16) 66vw 6vh 4vw round 22px)",
             }}
-            data-cursor="Watch"
           >
             <div className="hero-video-inner h-full w-full scale-[1.3]">
-              <LazyVideo src={hero.video.src} poster={hero.video.poster} eager />
-            </div>
-            <div className="hero-shade absolute inset-0 bg-linear-to-t from-ink/80 via-ink/20 to-ink/30 opacity-0" />
-
-            <div className="hero-box-label pointer-events-none absolute bottom-[calc(6vh+1rem)] left-[calc(4vw+1rem)] flex items-center gap-2 rounded-full bg-ink/60 px-3 py-1.5 text-[10px] tracking-[0.25em] uppercase backdrop-blur max-md:bottom-[calc(4vh+1rem)] max-md:left-[calc(7vw+1rem)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Showreel
-            </div>
-
-            <div className="container-x pointer-events-none absolute inset-x-0 bottom-[10vh] md:bottom-[12vh]">
-              {hero.fullscreenLine.map((l, i) => (
-                <p
-                  key={i}
-                  className="hero-full-line display text-[11vw] opacity-0 md:text-[7vw]"
-                >
-                  <Emph text={l} className="serif-em text-brand lowercase" />
-                </p>
-              ))}
+              <video
+                ref={video}
+                src={hero.video.src}
+                poster={hero.video.poster}
+                muted
+                loop
+                playsInline
+                autoPlay
+                preload="auto"
+                className="h-full w-full object-cover"
+              />
             </div>
           </div>
+
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-pressed={!muted}
+            aria-label={muted ? "Turn sound on" : "Turn sound off"}
+            data-cursor="hide"
+            className="group pointer-events-auto absolute flex items-center gap-2.5 rounded-full bg-ink/60 py-2 pr-4 pl-2 text-[11px] font-semibold tracking-[0.2em] uppercase backdrop-blur-md transition-colors hover:bg-ink/80"
+            style={{ left: "calc(var(--box-l, 4vw) + 14px)", bottom: "calc(var(--box-b, 6vh) + 14px)" }}
+          >
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-brand transition-transform duration-500 ease-expo group-hover:scale-110">
+              {muted ? (
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" />
+                  <path d="m22 9-6 6M16 9l6 6" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" />
+                  <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
+                </svg>
+              )}
+            </span>
+            {muted ? "Sound off" : "Sound on"}
+          </button>
         </div>
       </div>
     </section>

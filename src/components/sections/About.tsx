@@ -90,9 +90,10 @@ export default function About() {
         </p>
 
         <div className="mt-16 grid gap-10 md:mt-24 md:grid-cols-12">
-          <p className="about-body text-lg leading-relaxed text-paper/70 md:col-span-6 md:col-start-7 md:text-xl">
-            {about.body}
-          </p>
+          <div className="about-body md:col-span-6 md:col-start-7">
+            <p className="text-lg leading-relaxed text-paper/70 md:text-xl">{about.body}</p>
+            <p className="mt-6 font-serif text-2xl leading-snug text-brand italic md:text-3xl">{about.signoff}</p>
+          </div>
         </div>
 
         <div className="stats mt-20 grid gap-4 md:mt-28 md:grid-cols-3 md:gap-6">

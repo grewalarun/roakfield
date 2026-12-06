@@ -1,5 +1,6 @@
 import { marqueeWords } from "@/content/site";
 import Marquee from "@/components/ui/Marquee";
+import KeepCase from "@/components/ui/KeepCase";
 
 function Row({ outline = false }: { outline?: boolean }) {
   return (
@@ -11,7 +12,7 @@ function Row({ outline = false }: { outline?: boolean }) {
               outline ? "text-transparent [-webkit-text-stroke:1.5px_var(--color-paper)]" : "text-paper"
             }`}
           >
-            {w}
+            <KeepCase text={w} />
           </span>
           <span className="text-[6vw] text-brand md:text-[3vw]">✦</span>
         </span>

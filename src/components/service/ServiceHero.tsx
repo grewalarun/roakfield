@@ -8,6 +8,7 @@ import { brand, type Service } from "@/content/site";
 import SplitReveal from "@/components/ui/SplitReveal";
 import LazyVideo from "@/components/ui/LazyVideo";
 import CTAButton from "@/components/ui/CTAButton";
+import KeepCase from "@/components/ui/KeepCase";
 
 export default function ServiceHero({ service, total }: { service: Service; total: number }) {
   const root = useRef<HTMLElement>(null);
@@ -59,7 +60,7 @@ export default function ServiceHero({ service, total }: { service: Service; tota
             </li>
             <li aria-hidden>/</li>
             <li aria-current="page" className="text-paper">
-              {service.title}
+              <KeepCase text={service.title} />
             </li>
           </ol>
         </nav>
@@ -69,7 +70,7 @@ export default function ServiceHero({ service, total }: { service: Service; tota
         </p>
 
         <SplitReveal as="h1" onLoad className="display max-w-[16ch] text-[14vw] md:text-[min(8.5vw,15vh)]">
-          {service.title}
+          <KeepCase text={service.title} />
         </SplitReveal>
 
         <p className="sh-fade mt-6 max-w-4xl font-serif text-2xl leading-snug text-brand italic md:text-[min(2.6vw,4.6vh)]">

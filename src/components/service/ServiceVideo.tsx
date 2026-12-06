@@ -7,6 +7,7 @@ import { brand, type Service } from "@/content/site";
 import LazyVideo from "@/components/ui/LazyVideo";
 import Magnetic from "@/components/ui/MagneticButton";
 import CTAButton from "@/components/ui/CTAButton";
+import KeepCase from "@/components/ui/KeepCase";
 
 /**
  * Explainer video block. With a client explainer: poster + play button, then the MP4 with sound.
@@ -53,7 +54,7 @@ export default function ServiceVideo({ service }: { service: Service }) {
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <CTAButton label={brand.ctaPrimary} variant={ex ? "outline" : "solid"} />
             {ex && (
-              <p className="text-xs tracking-[0.25em] text-muted uppercase">Sound on · {service.title}</p>
+              <p className="text-xs tracking-[0.25em] text-muted uppercase">Sound on · <KeepCase text={service.title} /></p>
             )}
           </div>
         </div>
@@ -108,7 +109,7 @@ export default function ServiceVideo({ service }: { service: Service }) {
               </div>
 
               <p className="absolute bottom-6 left-6 text-xs tracking-[0.25em] text-paper/70 uppercase md:bottom-8 md:left-8">
-                {service.no} — {service.title}
+                {service.no} — <KeepCase text={service.title} />
               </p>
             </>
           )}
