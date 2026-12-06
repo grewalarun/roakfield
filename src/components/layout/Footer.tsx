@@ -1,9 +1,11 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { scrollToTarget } from "@/lib/scroll";
-import { brand, nav } from "@/content/site";
+import { navigateTo, scrollToTarget } from "@/lib/scroll";
+import { brand, nav, services } from "@/content/site";
 import { Arrow } from "@/components/ui/CTAButton";
 import { LogoMark } from "@/components/ui/Logo";
 
@@ -11,6 +13,7 @@ const WORD = ["R", "O", "A", "K", "F", "I", "E", "L", "D"];
 
 export default function Footer() {
   const root = useRef<HTMLElement>(null);
+  const router = useRouter();
 
   useGSAP(
     () => {
@@ -29,22 +32,22 @@ export default function Footer() {
   return (
     <footer ref={root} className="relative overflow-hidden border-t border-line bg-ink pt-20">
       <div className="container-x grid gap-12 md:grid-cols-12">
-        <div className="md:col-span-5">
+        <div className="md:col-span-4">
           <p className="eyebrow mb-4">Roakfield Business Consultants</p>
           <p className="max-w-sm font-serif text-2xl leading-snug text-paper/90 italic">
             {brand.tagline}
           </p>
         </div>
-        <nav aria-label="Footer" className="md:col-span-3">
+        <nav aria-label="Footer" className="md:col-span-2">
           <p className="mb-4 text-xs tracking-[0.25em] text-muted uppercase">Explore</p>
           <ul className="space-y-2">
             {nav.map((n) => (
               <li key={n.href}>
                 <a
-                  href={n.href}
+                  href={`/${n.href}`}
                   onClick={(e) => {
                     e.preventDefault();
-                    scrollToTarget(n.href);
+                    navigateTo(n.href, router.push);
                   }}
                   className="group inline-flex items-center gap-2 text-paper/80 transition-colors hover:text-brand"
                 >
@@ -55,7 +58,23 @@ export default function Footer() {
             ))}
           </ul>
         </nav>
-        <div className="md:col-span-4">
+        <nav aria-label="Services" className="md:col-span-3">
+          <p className="mb-4 text-xs tracking-[0.25em] text-muted uppercase">Services</p>
+          <ul className="space-y-2">
+            {services.map((s) => (
+              <li key={s.slug}>
+                <Link
+                  href={`/services/${s.slug}`}
+                  className="group inline-flex items-center gap-2 text-paper/80 transition-colors hover:text-brand"
+                >
+                  <span className="h-px w-0 bg-brand transition-all duration-500 group-hover:w-5" />
+                  {s.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="md:col-span-3">
           <p className="mb-4 text-xs tracking-[0.25em] text-muted uppercase">Get in touch</p>
           <ul className="space-y-2 text-paper/80">
             <li>

@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { brand, nav, services, menuVideos } from "@/content/site";
-import { getLenis, scrollToTarget } from "@/lib/scroll";
+import { useRouter } from "next/navigation";
+import { getLenis, navigateTo } from "@/lib/scroll";
 import CTAButton from "@/components/ui/CTAButton";
 
 const EASE = [0.76, 0, 0.24, 1] as const;
@@ -30,11 +31,12 @@ export default function FullscreenMenu({
 }) {
   const [active, setActive] = useState<number | null>(null);
 
+  const router = useRouter();
   const go = (href: string) => {
     onClose();
     getLenis()?.start();
-    // let the menu start closing before we scroll
-    setTimeout(() => scrollToTarget(href), 350);
+    // let the menu start closing before we scroll / route
+    setTimeout(() => navigateTo(href, router.push), 350);
   };
 
   const r = typeof window !== "undefined" ? Math.hypot(window.innerWidth, window.innerHeight) : 3000;
@@ -85,7 +87,7 @@ export default function FullscreenMenu({
                 {nav.map((item, i) => (
                   <li key={item.href} className="overflow-hidden border-b border-line">
                     <motion.a
-                      href={item.href}
+                      href={`/${item.href}`}
                       onClick={(e) => {
                         e.preventDefault();
                         go(item.href);

@@ -28,7 +28,7 @@ type FormValues = z.infer<typeof schema>;
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-export default function Contact() {
+export default function Contact({ defaultService }: { defaultService?: string } = {}) {
   const [sentName, setSentName] = useState<string | null>(null);
   const {
     register,
@@ -39,7 +39,7 @@ export default function Contact() {
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { name: "", email: "", phone: "", company: "", segment: "", products: [], services: [], message: "" },
+    defaultValues: { name: "", email: "", phone: "", company: "", segment: "", products: [], services: defaultService ? [defaultService] : [], message: "" },
   });
 
   const chosen = useWatch({ control, name: "services" });

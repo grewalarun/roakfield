@@ -68,7 +68,7 @@ export const about = {
 export const marqueeWords = [
   "Strategy",
   "Brand",
-  "Content",
+  "Content as a Service",
   "Go-To-Market",
   "Performance",
   "AI Search",
@@ -140,87 +140,257 @@ export const products = {
 
 export type Service = {
   no: string;
+  slug: string;
   title: string;
-  text: string;
-  tags: string[];
+  /** client headline from "Vid Headings" (sentence case; styled in caps where needed) */
+  headline: string;
+  /** opening line of the story, shown as a large statement */
+  hook: string;
+  /** remaining story paragraphs */
+  story: string[];
+  /** the "Watch this video…" line */
+  watchLine: string;
+  /** deliverables from "Services – Bullet points" */
+  points: string[];
+  /** stock loop used for cards, hero and as a fallback */
   video: { src: string; poster: string };
+  /** client explainer video (self-hosted MP4) */
+  explainer?: { src: string; poster?: string };
 };
+
+/** Client explainer reels (vertical 9:16), re-encoded to 540x960 H.264 in public/videos/explainers. */
+const explainer = (slug: string) => ({
+  src: `/videos/explainers/${slug}.mp4`,
+  poster: `/videos/explainers/${slug}.jpg`,
+});
 
 export const servicesIntro =
   "From advisory to execution, our integrated services are aimed at scaling your business. We ensure your offerings are trusted, preferred, visible and widely accepted vis-à-vis your competition.";
 
+/**
+ * Sources: "Services – Bullet points" (titles, order, points) and "Vid Headings" (headline, story, watch line).
+ * Copy is the client's; only obvious typos and punctuation were fixed.
+ */
 export const services: Service[] = [
   {
     no: "01",
-    title: "Consulting & Advisory",
-    text: "Strategic advisory and management consulting for leaders navigating a changing market. We sharpen your value proposition. Thereafter we roll up our sleeves and execute alongside you as an extended growth arm.",
-    tags: ["Strategic advisory", "Management consulting", "Value proposition"],
+    slug: "advisory-consulting",
+    explainer: explainer("advisory-consulting"),
+    title: "Advisory & Consulting",
+    headline: "Stop bleeding your bottom line. Build strategies to decrease time from ideation to execution.",
+    hook: "Leadership is a *lonely* journey.",
+    story: [
+      "Most entrepreneurs want to innovate and keep pace with evolving tech advancement and customer expectations. Yet they struggle to break away from established beliefs and past experiences that once made them successful.",
+      "The bitter truth is that what brought them here today may not take them where they need to be tomorrow.",
+    ],
+    watchLine: "Watch this short video to discover how Roakfield can advise in shaping your leadership transformation journey.",
+    points: [
+      "Business model restructuring to optimise productivity",
+      "Build efficient talent management processes",
+      "Advice on tech adoption, integration and collaboration",
+      "Create a customer-first org culture that inspires customers, employees and investors",
+    ],
     video: { src: "/videos/consulting.mp4", poster: "/videos/consulting.jpg" },
   },
   {
     no: "02",
-    title: "Product Branding & Social Currency",
-    text: "Brand equity, positioning and transformation. We define what your brand stands for and the emotion it owns, so customers choose you over near-identical alternatives — and build the social currency that turns customers into proud ambassadors.",
-    tags: ["Brand equity", "Positioning", "Social currency"],
-    video: { src: "/videos/branding.mp4", poster: "/videos/branding.jpg" },
+    slug: "sop-process-optimisation",
+    title: "SOP & Process Optimisation",
+    headline: "Embark on the journey of transforming your role from business manager to architect of growth.",
+    hook: "The ultimate measure of successful entrepreneurship is not how hard you work. It’s how much you can *grow* your business.",
+    story: [
+      "95% of entrepreneurs get tied up in the daily grind of managing operations and mitigating crises — ignoring the fact that nurturing winning cultures and transforming businesses into resilient, growth-driven engines is their true role.",
+      "At Roakfield, we design and institutionalise Standard Operating Procedures to give you the freedom to architect the future of your business.",
+    ],
+    watchLine: "If you are trapped firefighting day-to-day issues, then this video is for you.",
+    points: [
+      "Create workflow design to build consistency and scalability",
+      "Preserve institutional knowledge and reduce people dependencies",
+      "Empower leadership to move from operational firefighting to leaderboard-driven management",
+      "Standardise workflow management with the RACI model",
+    ],
+    video: { src: "/videos/sop.mp4", poster: "/videos/sop.jpg" },
   },
   {
     no: "03",
-    title: "Brand Experience",
-    text: "Brand experience is the sum of every interaction — website, social media, digital touchpoints, BTL activities and founder profile. We design it around solutions, convenience and experience, so your brand is discoverable, desirable and unforgettable.",
-    tags: ["Website", "Social & digital", "BTL activations"],
-    video: { src: "/videos/experience.mp4", poster: "/videos/experience.jpg" },
+    slug: "marketing",
+    explainer: explainer("marketing"),
+    title: "Marketing",
+    headline: "Stop buying leads. Start with being organically discoverable.",
+    hook: "Most SMEs fear marketing uncertainty, mistaking growth investment for an *avoidable expense*.",
+    story: [
+      "Either because they have burnt their fingers engaging agencies without seeing measurable returns, or simply misunderstood what marketing truly accomplishes.",
+      "At Roakfield we believe that businesses can survive — but not scale sustainably — by depending entirely on referrals, personal relationships and repeat customers.",
+    ],
+    watchLine: "If you are a founder or entrepreneur struggling to turn marketing into a predictable, scalable engine of business growth, then watch this video.",
+    points: [
+      "Create a marketing playbook aimed at gaining high visibility",
+      "Design BTL, ATL & digital promotional activities",
+      "Run performance marketing",
+      "Generate qualified leads",
+    ],
+    video: { src: "/videos/performance.mp4", poster: "/videos/performance.jpg" },
   },
   {
     no: "04",
+    slug: "personal-branding",
+    explainer: explainer("personal-branding"),
     title: "Personal Branding",
-    text: "For entrepreneurs, consultants, CXOs, corporate leaders and angel investors. We identify your niche, elevate your professional standing and establish you as an authority — creating the halo effect that attracts clients, alliances, board seats and opportunities.",
-    tags: ["Niche & authority", "Thought leadership", "Halo effect"],
+    headline: "Begin leveraging your professional currency to command influence and discover opportunities.",
+    hook: "Your biggest influencer isn’t an agency, an advertisement or an algorithm. It’s *you*.",
+    story: [
+      "Personal Branding is not about popularity. It is about professional influence, credibility and commercial relevance. It highlights your perspective, philosophy and expertise — the story that makes you one among many.",
+      "At Roakfield we strongly believe your Personal Branding is your strongest negotiating muscle, not a mere PR activity.",
+    ],
+    watchLine: "Watch this video and discover how Personal Branding can give you a distinctive edge in a crowded marketplace.",
+    points: [
+      "Establish authority as a thought leader",
+      "Create quality content to differentiate and highlight your niche",
+      "Promote to gain visibility and generate demand",
+      "Attract credible clientele to monetise",
+    ],
     video: { src: "/videos/personal.mp4", poster: "/videos/personal.jpg" },
   },
   {
     no: "05",
-    title: "Go-To-Market Strategy",
-    text: "We define your ideal customer profile and market opportunity, then create a compelling route to market to reach, engage and convert customers — aligning cross-functional teams around a customer-first GTM that is scalable and profitable.",
-    tags: ["ICP", "Route to market", "Conversion"],
+    slug: "gtm-strategy",
+    explainer: explainer("gtm-strategy"),
+    title: "GTM Strategy",
+    headline: "Start turning your business into the client’s first choice among options.",
+    hook: "You may have the best product in the world. But if your target customers don’t know you exist, you’re not building a *business*.",
+    story: [
+      "You’re merely running an R&D laboratory — pouring money, time and effort into creating something the market may never discover.",
+      "At Roakfield we go beyond identifying your target audience. We work alongside you to uncover the problems your ideal customers struggle with most, understand their unmet needs and position your product as a distinctive, compelling solution.",
+    ],
+    watchLine: "Watch this video to see how successful businesses have crafted their GTM strategy to reach their target audience and build desire for their products.",
+    points: [
+      "Align and equip your partner & vendor ecosystem with the organisation",
+      "Identify your ICP (Ideal Customer Profile) and potential market size",
+      "Strategise the distribution and channel model for reach and expansion",
+      "Drive excellence through seamless cross-functional collaboration",
+    ],
     video: { src: "/videos/gtm.mp4", poster: "/videos/gtm.jpg" },
   },
   {
     no: "06",
-    title: "Content Strategy & Studio",
-    text: "Narrative-led content built on your customers’ aspirations and pain points. Produced end-to-end in our in-house studio — statics, reels, explainers, videos, carousels, podcasts and AI-led video — to build trust and drive engagement.",
-    tags: ["Reels & video", "Podcasts", "AI-led video"],
-    video: { src: "/videos/studio.mp4", poster: "/videos/studio.jpg" },
+    slug: "product-branding",
+    explainer: explainer("product-branding"),
+    title: "Product Branding",
+    headline: "Start building a product customers desire, trust and choose.",
+    hook: "You may arm your product with the latest technology, superior features and *exceptional* quality.",
+    story: [
+      "Yet, in a crowded marketplace, if your product fails to claim a distinctive place in the customer’s mind, you are left competing on price rather than commanding preference.",
+      "At Roakfield, we understand a fundamental truth about human buying behaviour: customers gravitate towards brands they recognise and trust — even before they begin rationalising features, evaluating benefits and comparing prices.",
+    ],
+    watchLine: "Watch this video to discover how branding can make your product the preferred choice.",
+    points: [
+      "Create a product branding communication playbook that is recognisable and desirable",
+      "Position the product and create a differentiated identity",
+      "Uncover the customer pain points the product solves and create a distinctive purpose",
+      "Define a brand promise that builds trust and stickiness",
+    ],
+    video: { src: "/videos/branding.mp4", poster: "/videos/branding.jpg" },
   },
   {
     no: "07",
-    title: "Performance Marketing",
-    text: "Demand generation that pays back: paid campaigns on Google, Meta, LinkedIn and YouTube, landing pages and conversion funnels, lead-quality tracking and continuous optimisation — with transparent reporting on CPL, CAC and ROAS.",
-    tags: ["Google & Meta", "Funnels", "ROAS reporting"],
-    video: { src: "/videos/performance.mp4", poster: "/videos/performance.jpg" },
+    slug: "customer-experience",
+    explainer: explainer("customer-experience"),
+    title: "Customer Experience",
+    headline: "Turn every customer interaction into a memorable, lasting experience.",
+    hook: "Almost every product category is *overcrowded* with competing brands.",
+    story: [
+      "As a result, customers are spoilt for choice and increasingly demanding.",
+      "At Roakfield, we recognise a fundamental shift in consumer behaviour. Customers are no longer interested in buying your products until you make them see the problem your product solves. And that demands meaningful customer engagement like never before.",
+    ],
+    watchLine: "Watch this video to understand how customer experience is influencing buying decisions.",
+    points: [
+      "Build an organisational culture around a customer-first approach",
+      "Build customer engagement campaigns that create brand advocates",
+      "Make communication effective, personalised, proactive and responsive",
+      "Create brand advocates",
+    ],
+    video: { src: "/videos/experience.mp4", poster: "/videos/experience.jpg" },
   },
   {
     no: "08",
-    title: "SOP Creation",
-    text: "Growth stalls when a business depends on individuals rather than systems. We document and standardise your core processes — sales, operations, customer service, hiring — into clear SOPs with owners, checklists, timelines and KPIs.",
-    tags: ["Process design", "Checklists & KPIs", "Scalability"],
-    video: { src: "/videos/sop.mp4", poster: "/videos/sop.jpg" },
+    slug: "ai-disruption",
+    explainer: explainer("ai-disruption"),
+    title: "AI Disruption",
+    headline: "Ensure generative AI recommends your business to customers actively searching for the categories you play in.",
+    hook: "Only a handful of entrepreneurs truly understand how AI will *disrupt* their businesses.",
+    story: [
+      "Some underestimate its impact. Many misunderstand its potential. And most haven’t even realised what’s coming.",
+      "Whether you choose to embrace AI or ignore it, at Roakfield we know for a fact that your customers are already using generative AI. Ignoring AI is making you invisible, even today, to customers actively searching for what you offer. If they can’t discover you, how will you ever sell to them?",
+    ],
+    watchLine: "Watch this video to discover what you are risking by delaying the adoption of generative AI in your business.",
+    points: [
+      "Build AI search visibility and brand presence through GEO, AEO and SEO optimisation",
+      "Develop AI cloning and video production",
+    ],
+    video: { src: "/videos/ai.mp4", poster: "/videos/ai.jpg" },
   },
   {
     no: "09",
-    title: "Talent Management",
-    text: "We help you build an employee-first culture that attracts and inspires the right talent. We advise on how to attract, acquire, develop and retain people, and on team structures aligned to strategy.",
-    tags: ["Culture", "Hiring & retention", "Team structure"],
-    video: { src: "/videos/talent.mp4", poster: "/videos/talent.jpg" },
+    slug: "content-as-a-service",
+    explainer: explainer("content-as-a-service"),
+    title: "CaaS (Content as a Service)",
+    headline: "Start creating content your audience engages with and remembers.",
+    hook: "Content is *king*.",
+    story: [
+      "Whether you run a B2B, B2C or D2C organisation, content has become a critical business asset.",
+      "At Roakfield, we understand that in a world flooded with millions of pieces of content uploaded every day, creating quality content that commands attention, builds trust and influences choice is the real differentiator.",
+    ],
+    watchLine: "Watch this video on how to build a successful content strategy.",
+    points: [
+      "Content strategy and creative concepts",
+      "Pre-production — scripts, ghost-writing, storyboards and campaign planning",
+      "Production — podcasts, audio-visual (AV), UGC, studio chroma video, reels, carousels and statics",
+      "Post-production — editing, graphics, B-roll and BGM",
+    ],
+    video: { src: "/videos/studio.mp4", poster: "/videos/studio.jpg" },
   },
   {
     no: "10",
-    title: "AI Search Optimization (GEO)",
-    text: "Customers increasingly ask ChatGPT, Perplexity, Gemini and Copilot who to buy from. We make your business discoverable, understandable and credible to AI assistants — through an AI-ready website, a consistent digital presence and meaningful content.",
-    tags: ["GEO", "AI-ready website", "Digital presence"],
-    video: { src: "/videos/ai.mp4", poster: "/videos/ai.jpg" },
+    slug: "social-currency",
+    explainer: explainer("social-currency"),
+    title: "Social Currency",
+    headline: "Ensure customers take pride in owning your brand, rather than struggling to stay relevant.",
+    hook: "Demand generation is *expensive*.",
+    story: [
+      "That’s why it’s necessary to go beyond simply acquiring customers. Businesses must create compelling content and memorable experiences at every point of contact to turn customers into enthusiastic advocates.",
+      "At Roakfield we believe your social currency is built only when people voluntarily talk about your business in your absence, share your content and take pride in recommending your product.",
+    ],
+    watchLine: "Watch this video to understand why social currency is a critical success factor in today’s attention economy.",
+    points: [
+      "Brand perception and emotional connect",
+      "Create brand equity",
+      "Customer community development",
+      "Build brand advocacy",
+    ],
+    video: { src: "/videos/handshake.mp4", poster: "/videos/handshake.jpg" },
+  },
+  {
+    no: "11",
+    slug: "talent-management",
+    explainer: explainer("talent-management"),
+    title: "Talent Management",
+    headline: "Avoid struggling to attract and retain Gen Z — and risking your growth edge.",
+    hook: "Leadership is often challenged managing *Gen Z*, as the traditional rules of employee engagement don’t seem to apply to them.",
+    story: [
+      "With Gen Z expected to make up nearly one-third of the global workforce by 2030, we at Roakfield believe post-Covid talent management demands a fundamental rethink.",
+    ],
+    watchLine: "Discover in this video how Gen Z perceives employment and how to restructure your talent management strategy.",
+    points: [
+      "Employee engagement and R&R (Reward & Recognition) programs",
+      "Resource planning and tech enablement to optimise productivity",
+      "Plan the ELJ (employee lifecycle journey)",
+      "Implement the RACI model",
+    ],
+    video: { src: "/videos/talent.mp4", poster: "/videos/talent.jpg" },
   },
 ];
+
+export const serviceBySlug = (slug: string) => services.find((s) => s.slug === slug);
 
 export const founder = {
   eyebrow: "Leadership — Meet our Founder & CEO",

@@ -1,11 +1,12 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { services, servicesIntro } from "@/content/site";
 import SplitReveal from "@/components/ui/SplitReveal";
 import LazyVideo from "@/components/ui/LazyVideo";
-import CTAButton from "@/components/ui/CTAButton";
+import CTAButton, { Arrow } from "@/components/ui/CTAButton";
 
 /**
  * Sticky stacking service cards.
@@ -96,29 +97,45 @@ export default function Services() {
                   </div>
 
                   <div>
-                    <h3 className="svc-reveal display text-[11vw] md:text-[4.8vw]">{s.title}</h3>
-                    <p className="svc-reveal mt-4 max-w-xl text-sm leading-relaxed text-paper/70 max-md:line-clamp-4 md:mt-6 md:text-lg">
-                      {s.text}
+                    <h3 className="svc-reveal display text-[9.5vw] md:text-[min(4.2vw,8vh)]">{s.title}</h3>
+                    <p className="svc-reveal mt-2 max-w-2xl font-serif text-lg leading-snug text-brand italic max-md:line-clamp-2 md:mt-3 md:text-[min(1.7vw,3.2vh)]">
+                      {s.headline}
                     </p>
-                    <ul className="svc-reveal mt-5 flex flex-wrap gap-2 md:mt-6">
-                      {s.tags.map((t) => (
+                    <ol className="svc-reveal mt-4 max-w-2xl space-y-1.5 md:mt-6 md:space-y-2.5">
+                      {s.points.map((pt, j) => (
                         <li
-                          key={t}
-                          className="rounded-full border border-line px-3 py-1.5 text-[11px] tracking-wide text-paper/80 uppercase"
+                          key={pt}
+                          className="flex gap-3 border-b border-line pb-1.5 text-[13px] leading-snug text-paper/80 md:pb-2.5 md:text-[min(1.05vw,2vh)]"
                         >
-                          {t}
+                          <span className="font-semibold text-brand tabular-nums">0{j + 1}</span>
+                          {pt}
                         </li>
                       ))}
-                    </ul>
+                    </ol>
                   </div>
 
-                  <div className="svc-reveal">
+                  <div className="svc-reveal flex flex-wrap items-center gap-3">
+                    <Link
+                      href={`/services/${s.slug}`}
+                      data-cursor="hide"
+                      className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-brand px-6 py-3.5 text-sm font-semibold tracking-wide uppercase md:px-7 md:py-4"
+                    >
+                      <span className="absolute inset-0 translate-y-full rounded-[inherit] bg-paper transition-transform duration-500 ease-expo group-hover:translate-y-0" />
+                      <span className="relative transition-colors duration-500 group-hover:text-ink">View service</span>
+                      <Arrow className="relative transition-colors duration-500 group-hover:text-brand" />
+                    </Link>
                     <CTAButton label="Start a project" variant="outline" magnetic={false} />
                   </div>
                 </div>
 
-                {/* right: video */}
-                <div className="relative order-first h-[26%] shrink-0 overflow-hidden md:order-none md:m-4 md:h-auto md:w-[44%] md:rounded-[20px]" data-cursor="View">
+                {/* right: video (links to the service page) */}
+                <Link
+                  href={`/services/${s.slug}`}
+                  tabIndex={-1}
+                  aria-hidden
+                  className="relative order-first block h-[22%] shrink-0 overflow-hidden md:order-none md:m-4 md:h-auto md:w-[42%] md:rounded-[20px]"
+                  data-cursor="View"
+                >
                   <div className="svc-video h-full w-full">
                     <LazyVideo src={s.video.src} poster={s.video.poster} />
                   </div>
@@ -126,7 +143,7 @@ export default function Services() {
                   <span className="display absolute right-4 bottom-2 text-[22vw] leading-none text-paper/10 md:text-[11vw]">
                     {s.no}
                   </span>
-                </div>
+                </Link>
 
                 <div className="svc-shade pointer-events-none absolute inset-0 z-20 bg-ink opacity-0" />
               </article>

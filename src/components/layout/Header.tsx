@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { getLenis, onIntroDone, scrollToTarget } from "@/lib/scroll";
 import { brand } from "@/content/site";
@@ -14,6 +16,13 @@ export default function Header() {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [origin, setOrigin] = useState({ x: 0, y: 0 });
+  const pathname = usePathname();
+  // Close the menu whenever the route changes (state adjusted during render, per React docs).
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
   const openRef = useRef(open);
   useEffect(() => {
     openRef.current = open;
@@ -98,17 +107,20 @@ export default function Header() {
         ref={bar}
         className="container-x fixed inset-x-0 top-0 z-[80] flex items-center justify-between py-4 transition-[background-color,backdrop-filter] duration-500 md:py-5 [&.is-scrolled]:bg-ink/60 [&.is-scrolled]:backdrop-blur-md"
       >
-        <button
-          type="button"
-          aria-label="Roakfield — back to top"
-          onClick={() => {
+        <Link
+          href="/"
+          aria-label="Roakfield — home"
+          onClick={(e) => {
             setOpen(false);
-            scrollToTarget(0);
+            if (pathname === "/") {
+              e.preventDefault();
+              scrollToTarget(0);
+            }
           }}
           className="relative z-10"
         >
           <Logo />
-        </button>
+        </Link>
 
         <div className="relative z-10 flex items-center gap-3 md:gap-5">
           <div className="hidden md:block">
