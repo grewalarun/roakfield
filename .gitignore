@@ -42,3 +42,6 @@ next-env.d.ts
 
 # original client media (large; re-encoded copies live in public/videos)
 /media-src/
+
+# explainer videos are too large for GitHub (3 exceed 100 MB) — host them externally
+/public/videos/explainers/*.mp4
