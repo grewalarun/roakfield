@@ -156,7 +156,7 @@ export default function Products() {
                   {"fullName" in p && p.fullName ? <span className="text-muted"> — <KeepCase text={p.fullName} /></span> : null}
                 </p>
                 <SplitReveal as="h3" className="display mt-4 text-[12vw] md:text-[5vw]">
-                  {p.name}
+                  <KeepCase text={p.name} />
                 </SplitReveal>
                 <p className="prod-reveal mt-3 font-serif text-3xl text-brand italic md:text-4xl">{p.tagline}</p>
                 <p className="prod-reveal mt-6 max-w-2xl text-paper/75 md:text-lg">{p.intro}</p>

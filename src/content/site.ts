@@ -123,13 +123,13 @@ export const products = {
     },
     {
       no: "03",
-      name: "CAAS & Demand Generation",
+      name: "CaaS & Demand Generation",
       fullName: "CONTENT as a SERVICE & Demand Generation",
       tagline: "Build visibility, relevance and demand",
       intro:
         "Your products are great. But without a legitimate content strategy and a compelling story, nobody discovers their value. Marketing turns brand value into market demand only when the content is engaging and solution-focused.",
       points: [
-        { lead: "CAAS", text: "End-to-end content creation — scripting, live shoots and podcasts to AI-clone videos, with ghost writing, editing and motion graphics." },
+        { lead: "CaaS", text: "End-to-end content creation — scripting, live shoots and podcasts to AI-clone videos, with ghost writing, editing and motion graphics." },
         { lead: "Marketing Program", text: "Structured to go beyond visibility — designed to generate measurable outcomes." },
         { lead: "GEO", text: "Generative Engine Optimisation: in an AI-driven world, being discovered and recommended by generative AI is becoming a business survival imperative." },
       ],
